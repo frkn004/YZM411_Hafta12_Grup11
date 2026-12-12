@@ -2,17 +2,18 @@
 
 Kontrol kümesi: 200 görüntü. Geliştirme: 50 görüntü. Tohum: 411. Donanım: Colab Tesla T4. Ayarlar yalnız geliştirmede seçildi.
 Çevrilemeyen cevap tam isabette yanlış sayılır, ortalama mutlak hataya (MAE) girmez.
+"yazılmadı": bu satır için deneyden önce ayrı tahmin yazılmamıştır; satır ek ölçümdür, sonradan tahmin eklenmemiştir.
 
 | Adım | Yöntem ve ayar | Ölçüt | Tahmin | Geliştirme | Kontrol | Not |
 |---|---|---|---|---|---|---|
 | 2 | Sayıya çevirme kuralı | Çevrilen cevap, person | en az %98 | 1 cevap çevrilemedi ("Many") | 196/200 = %98 | Üç sınıfta toplam 5/600 çevrilemedi: 2 "many", 3 "there are several…" |
 | 3 | Qwen2-VL-2B, person | Tam isabet / MAE | %50 / 2 | 0,76 / 0,71 (istem seçimi) | 0,630 / 0,91 | %95 GA 0,56–0,695; 4 çevrilemeyen |
 | 3 | Faster R-CNN, person, eşik 0,8 | Tam isabet / MAE | benzer / daha düşük | MAE 0,72 (eşik seçimi) | 0,625 / 0,77 | %95 GA 0,56–0,69 |
-| 3 | Qwen2-VL-2B, bicycle | Tam isabet / MAE | – | – | 0,960 / 0,04 | 194 görüntüde gerçek sayı 0 |
-| 3 | Faster R-CNN, bicycle | Tam isabet / MAE | – | MAE 0,02 | 0,985 / 0,01 | |
-| 3 | Qwen2-VL-2B, car | Tam isabet / MAE | – | – | 0,885 / 0,17 | 178 görüntüde gerçek sayı 0; 1 çevrilemeyen |
-| 3 | Faster R-CNN, car | Tam isabet / MAE | – | MAE 0,14 | 0,915 / 0,12 | |
-| 3 | Her görüntüye "2" demek, person | Tam isabet / MAE | – | medyan = 2 | 0,130 / 2,50 | Karşılaştırma tabanı |
+| 3 | Qwen2-VL-2B, bicycle | Tam isabet / MAE | yazılmadı | – | 0,960 / 0,04 | 194 görüntüde gerçek sayı 0 |
+| 3 | Faster R-CNN, bicycle | Tam isabet / MAE | yazılmadı | MAE 0,02 | 0,985 / 0,01 | |
+| 3 | Qwen2-VL-2B, car | Tam isabet / MAE | yazılmadı | – | 0,885 / 0,17 | 178 görüntüde gerçek sayı 0; 1 çevrilemeyen |
+| 3 | Faster R-CNN, car | Tam isabet / MAE | yazılmadı | MAE 0,14 | 0,915 / 0,12 | |
+| 3 | Her görüntüye "2" demek, person | Tam isabet / MAE | yazılmadı | medyan = 2 | 0,130 / 2,50 | Karşılaştırma tabanı |
 | 4 | Qwen2-VL-2B, person | Doğru yes | > %95 | – | 193/200 = 0,965 | |
 | 4 | Qwen2-VL-2B, person | Uydurma yes | < %10 | – | 2/50 = 0,040 | İnsansız 50 ek görüntü |
 | 4 | Qwen2-VL-2B, bicycle | Doğru yes | %80–90 | – | 4/6 = 0,667 | Yalnız 6 örnek |
@@ -20,10 +21,10 @@ Kontrol kümesi: 200 görüntü. Geliştirme: 50 görüntü. Tohum: 411. Donanı
 | 4 | Qwen2-VL-2B, car | Doğru yes | %80–90 | – | 21/22 = 0,955 | |
 | 4 | Qwen2-VL-2B, car | Uydurma yes | < %10, en yüksek | – | 3/178 = 0,017 | En yüksek oran person'da çıktı |
 | 5 | Qwen2-VL-2B, person–chair, "left" | Doğruluk | %65 | – | 38/52 = 0,731 | %95 GA 0,615–0,846; gerçek yes payı 0,50, model yes payı 0,35 |
-| 5 | Ek: aynı soru, "right" | Doğruluk | – | – | 0,769 | |
-| 5 | Ek: left ve right'a aynı cevap | Çelişki | – | – | 18/52 = 0,346 | |
+| 5 | Ek: aynı soru, "right" | Doğruluk | yazılmadı | – | 0,769 | |
+| 5 | Ek: left ve right'a aynı cevap | Çelişki | yazılmadı | – | 18/52 = 0,346 | |
 | 6 | Üç ifade, person | Aynı sayı oranı | %70 | – | 0,635 | %95 GA 0,57–0,70 |
-| K1 | 8+ grubu, tam görüntü | Tam isabet / MAE | – | – | 2/28 / 3,96 | 2 çevrilemeyen |
+| K1 | 8+ grubu, tam görüntü | Tam isabet / MAE | yazılmadı | – | 2/28 / 3,96 | 2 çevrilemeyen |
 | K1 | 8+ grubu, iki yarının toplamı | Tam isabet / MAE | MAE düşer, isabet değişmez | – | 6/28 / 3,74 | Hata sonrası kontrol |
 | K2 | "Emin değilsen no", bicycle | Doğru yes / uydurma | ikisi de düşer | – | 4/6 / 1/194 | Hata sonrası kontrol; değişmedi |
 | K2 | "Emin değilsen no", car | Doğru yes / uydurma | ikisi de düşer | – | 20/22 / 3/178 | Hata sonrası kontrol; uydurma değişmedi |

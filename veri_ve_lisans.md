@@ -11,5 +11,5 @@ Yazılım: torch 2.14.1, transformers 5.27.1. Veri, defterin 1. bölümünde ind
 ## Yapay zekâ beyanı (taslak – grup kontrol edip tamamlamalı)
 - **Araç:** Claude (Claude Code)
 - **Amaç:** ödev metninin incelenmesi, tahmin taslakları, defter kodu, deneylerin Colab'da çalıştırılması, sonuç tablosu ve hata incelemesi metni
-- **Etkilediği dosyalar:** `grup11_vlm_sayim.ipynb`, `tahminler.md`, `sonuc_tablosu.md`, `hata_incelemesi.md`, `veri_ve_lisans.md`
+- **Etkilediği dosyalar:** `grup11_vlm_sayim.ipynb` (bütün hücreler), `sonuclar/`, `tahminler.md`, `sonuc_tablosu.md`, `hata_incelemesi.md`, `veri_ve_lisans.md`, `README.md`, `bireysel_notlar.md` (yalnız boş şablon)
 - **Nasıl doğruladık:** _grup dolduracak (ör. defteri baştan çalıştırıp sayıları tabloyla karşılaştırmak)_
