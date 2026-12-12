@@ -1,0 +1,6 @@
+coco_val/
+annotations/
+ann.zip
+hata_gorselleri/
+*.jpg
+.DS_Store

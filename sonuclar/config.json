@@ -1,0 +1,11 @@
+{
+ "seed": 411,
+ "model": "Qwen/Qwen2-VL-2B-Instruct",
+ "model_sha": "1860c46f12b7449d0f5b426a7474ab715342bc65",
+ "uzun_kenar": null,
+ "ornekleme": "greedy",
+ "istem": 0,
+ "istem_metni": "How many {} are in the image? Answer with a number.",
+ "skor_esigi": 0.8,
+ "sabit_taban": 2
+}

@@ -5,7 +5,7 @@ Kontrol kümesi: 200 görüntü. Geliştirme: 50 görüntü. Tohum: 411. Donanı
 
 | Adım | Yöntem ve ayar | Ölçüt | Tahmin | Geliştirme | Kontrol | Not |
 |---|---|---|---|---|---|---|
-| 2 | Sayıya çevirme kuralı | Çevrilen cevap, person | en az %98 | 1 cevap çevrilemedi ("Many") | 196/200 = %98 | Üç sınıfta toplam 5/600 çevrilemedi |
+| 2 | Sayıya çevirme kuralı | Çevrilen cevap, person | en az %98 | 1 cevap çevrilemedi ("Many") | 196/200 = %98 | Üç sınıfta toplam 5/600 çevrilemedi: 2 "many", 3 "there are several…" |
 | 3 | Qwen2-VL-2B, person | Tam isabet / MAE | %50 / 2 | 0,76 / 0,71 (istem seçimi) | 0,630 / 0,91 | %95 GA 0,56–0,695; 4 çevrilemeyen |
 | 3 | Faster R-CNN, person, eşik 0,8 | Tam isabet / MAE | benzer / daha düşük | MAE 0,72 (eşik seçimi) | 0,625 / 0,77 | %95 GA 0,56–0,69 |
 | 3 | Qwen2-VL-2B, bicycle | Tam isabet / MAE | – | – | 0,960 / 0,04 | 194 görüntüde gerçek sayı 0 |

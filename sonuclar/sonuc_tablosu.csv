@@ -1,0 +1,22 @@
+Adım,Yöntem,Ölçüt,Kontrol,Not
+3,"Qwen2-VL-2B, person",Tam isabet / MAE,0.630 / 0.91,"%95 GA [0.56, 0.695]; çevrilemeyen 4"
+3,"Faster R-CNN (eşik 0.8), person",Tam isabet / MAE,0.625 / 0.77,"%95 GA [0.56, 0.69]; çevrilemeyen 0"
+3,"Qwen2-VL-2B, bicycle",Tam isabet / MAE,0.960 / 0.04,"%95 GA [0.93, 0.985]; çevrilemeyen 0"
+3,"Faster R-CNN (eşik 0.8), bicycle",Tam isabet / MAE,0.985 / 0.01,"%95 GA [0.965, 1.0]; çevrilemeyen 0"
+3,"Qwen2-VL-2B, car",Tam isabet / MAE,0.885 / 0.17,"%95 GA [0.84, 0.925]; çevrilemeyen 1"
+3,"Faster R-CNN (eşik 0.8), car",Tam isabet / MAE,0.915 / 0.12,"%95 GA [0.875, 0.95]; çevrilemeyen 0"
+3,"Sabit cevap (2), person",Tam isabet / MAE,0.130 / 2.50,karşılaştırma tabanı
+4,"Qwen2-VL-2B, person",Doğru yes,193/200 = 0.965,çevrilemeyen 0
+4,"Qwen2-VL-2B, person",Nesne yokken yes (uydurma),2/50 = 0.040,50 insansız EK görüntü
+4,"Qwen2-VL-2B, bicycle",Doğru yes,4/6 = 0.667,çevrilemeyen 0
+4,"Qwen2-VL-2B, bicycle",Nesne yokken yes (uydurma),1/194 = 0.005,
+4,"Qwen2-VL-2B, car",Doğru yes,21/22 = 0.955,çevrilemeyen 0
+4,"Qwen2-VL-2B, car",Nesne yokken yes (uydurma),3/178 = 0.017,
+5,"Qwen2-VL-2B, person–chair, left",Doğruluk,0.731,"n=52; %95 GA [0.615, 0.846]; gerçek yes payı 0.50; model yes payı 0.35"
+5,"Ek: aynı soru, right",Doğruluk,0.769,model yes payı 0.35
+5,Ek: left ve right'a aynı cevap,Çelişki oranı,0.346,
+6,"Üç ifade, person",Aynı sayı oranı,0.635,"%95 GA [0.57, 0.7]"
+6K1,"8+ grubu, tam görüntü",Tam isabet / MAE,0.071 / 3.96,n=28; hata sonrası kontrol
+6K1,"K1: 8+ grubu, iki yarının toplamı",Tam isabet / MAE,0.214 / 3.74,n=28; hata sonrası kontrol
+6K2,"K2: emin değilsen no, bicycle",Doğru yes | uydurma,4/6 = 0.667 | 1/194 = 0.005,hata sonrası kontrol
+6K2,"K2: emin değilsen no, car",Doğru yes | uydurma,20/22 = 0.909 | 3/178 = 0.017,hata sonrası kontrol
