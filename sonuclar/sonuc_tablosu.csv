@@ -20,3 +20,13 @@ Adım,Yöntem,Ölçüt,Kontrol,Not
 6K1,"K1: 8+ grubu, iki yarının toplamı",Tam isabet / MAE,0.214 / 3.74,n=28; hata sonrası kontrol
 6K2,"K2: emin değilsen no, bicycle",Doğru yes | uydurma,4/6 = 0.667 | 1/194 = 0.005,hata sonrası kontrol
 6K2,"K2: emin değilsen no, car",Doğru yes | uydurma,20/22 = 0.909 | 3/178 = 0.017,hata sonrası kontrol
+D1,How many people are in the image? Answer with a number.,Tam isabet,0.630,MAE 0.91
+D1,Count the people in this image. Reply with only a number.,Tam isabet,0.560,MAE 1.08
+D1,What is the total number of people visible in the image? Give a single integer.,Tam isabet,0.615,MAE 0.97
+D3,uzun kenar 448,MAE (tümü) / MAE (8+),1.11 / 5.32,süre 0.17 sn
+D3,uzun kenar 896,MAE (tümü) / MAE (8+),0.76 / 3.39,süre 0.67 sn
+D3,uzun kenar 1344,MAE (tümü) / MAE (8+),0.76 / 3.24,süre 1.95 sn
+D4,SmolVLM-500M,Tam isabet / süre,0.535 / 0.54 sn,MAE 1.08; çevrilemeyen 8
+D4,Qwen2-VL-2B,Tam isabet / süre,0.630 / 0.30 sn,MAE 0.91; çevrilemeyen 4
+D2,greedy,Tutarlılık,0.980,üç tekrar
+D2,"sıcaklık 0,7",Tutarlılık,0.615,üç tekrar

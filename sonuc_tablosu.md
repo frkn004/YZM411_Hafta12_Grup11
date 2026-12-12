@@ -28,6 +28,16 @@ Kontrol kümesi: 200 görüntü. Geliştirme: 50 görüntü. Tohum: 411. Donanı
 | K1 | 8+ grubu, iki yarının toplamı | Tam isabet / MAE | MAE düşer, isabet değişmez | – | 6/28 / 3,74 | Hata sonrası kontrol |
 | K2 | "Emin değilsen no", bicycle | Doğru yes / uydurma | ikisi de düşer | – | 4/6 / 1/194 | Hata sonrası kontrol; değişmedi |
 | K2 | "Emin değilsen no", car | Doğru yes / uydurma | ikisi de düşer | – | 20/22 / 3/178 | Hata sonrası kontrol; uydurma değişmedi |
+| D1 | İfade 1: "How many people are in the image? Answer with a number." | Tam isabet | fark en çok 5 puan | 0,76 | 0,630 | MAE 0,91 |
+| D1 | İfade 2: "Count the people in this image. Reply with only a number." | Tam isabet | fark en çok 5 puan | 0,70 | 0,560 | MAE 1,08; ifade 1'den 7 puan düşük |
+| D1 | İfade 3: "What is the total number of people visible in the image? Give a single integer." | Tam isabet | fark en çok 5 puan | 0,70 | 0,615 | MAE 0,97 |
+| D2 | Greedy, üç tekrar | Tutarlılık | %100 | – | 196/200 = 0,980 | Üç tekrar 200 görüntüde de aynı; 4 cevap sayıya çevrilemediği için tutarlı sayılmadı |
+| D2 | Sıcaklık 0,7, üç tekrar | Tutarlılık | %65 | – | 123/200 = 0,615 | top_k=0, top_p=1; tekrarların tam isabeti 0,600 / 0,615 / 0,610 |
+| D3 | Uzun kenar 448 | MAE tümü / 8+ | en kötü | – | 1,11 / 5,32 | 0,17 sn; 7 çevrilemeyen |
+| D3 | Uzun kenar 896 | MAE tümü / 8+ | 448'den iyi | – | 0,76 / 3,39 | 0,67 sn; 12 çevrilemeyen |
+| D3 | Uzun kenar 1344 | MAE tümü / 8+ | 896'ya çok yakın | – | 0,76 / 3,24 | 1,95 sn; 9 çevrilemeyen |
+| D4 | SmolVLM-500M | Tam isabet / süre | Qwen'den 10 puan düşük | – | 0,535 / 0,54 sn | MAE 1,08; 8 çevrilemeyen |
+| D4 | Qwen2-VL-2B | Tam isabet / süre | – | – | 0,630 / 0,30 sn | MAE 0,91; 4 çevrilemeyen |
 
 ## Person sayımı, gerçek sayıya göre
 
@@ -46,3 +56,11 @@ VLM'nin ortalama işaretli hatası −0,81'dir, yani model eksik sayar. Medyan s
 - **Tutmadı:** Mekânsal soruda "yes" eğilimi bekliyorduk, model "no" demeye eğilimli çıktı (11 yanlış "no", 3 yanlış "yes").
 - **Tutmadı:** K2 istemi uydurmayı hiç azaltmadı.
 - **Kısmen:** K1'de MAE çok az düştü; değişmez dediğimiz tam isabet 2'den 6'ya çıktı. 28 görüntü kesin sonuç için azdır.
+
+## D deneyleri
+
+- **D1, tutmadı:** En iyi ve en kötü ifade arasında 7 puan fark var. İki ifadeden yalnız birinin doğru bildiği 24 görüntünün 19'unda doğru bilen ifade 1.
+- **D2, tuttu:** Sıcaklık 0,7'de tutarlılık %61,5. 8+ grubunda yalnız 1/28 görüntüde üç tekrar aynı sayıyı verdi.
+- **D2 düzeltmesi:** İlk çalıştırmada sıcaklık 0,7 de 0,980 çıktı. Modelin varsayılan `top_k=1` ayarı örneklemeyi etkisiz bırakıyordu; `top_k=0, top_p=1` ile yeniden çalıştırıldı. Geçerli sonuç yukarıdakidir. Bu bir hata düzeltmesidir, kontrol kümesine bakılarak ayar seçilmemiştir.
+- **D3, tuttu:** Kazanç 448'den 896'ya büyük, 896'dan 1344'e çok küçük; süre ise yaklaşık 3 katına çıkıyor. 8+ MAE'leri farklı sayıda çevrilemeyen cevap içerir (6, 10, 7). Özgün boyut dahil dört koşulda da çevrilebilen 16 görüntüde MAE 4,31 / 3,38 / 2,81'dir.
+- **D4, tuttu:** Fark 9,5 puan. Küçük model daha hızlı da değil: görüntü başına 0,54 sn'ye karşı 0,30 sn.
