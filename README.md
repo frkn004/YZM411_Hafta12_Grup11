@@ -16,7 +16,7 @@ Qwen2-VL-2B modeline COCO görüntüleri hakkında sayım, var/yok ve konum soru
 
 ## Çalıştırma
 1. Defteri Google Colab'da açın, çalışma zamanını T4 GPU seçin.
-2. Tümünü çalıştırın (yaklaşık 15–20 dakika). Veri ve modeller kendiliğinden iner.
-3. D deneyleri için 8. bölümde ilgili anahtarı `True` yapıp o hücreyi çalıştırın.
+2. Tümünü çalıştırın. Veri ve modeller kendiliğinden iner.
+3. D1–D4 anahtarları 8. bölümde açıktır. Birini atlamak için anahtarını `False` yapın. D5 çalıştırılmadı.
 
 COCO görüntüleri bu depoda yer almaz.
