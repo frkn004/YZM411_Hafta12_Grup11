@@ -12,6 +12,7 @@ Qwen2-VL-2B modeline COCO görüntüleri hakkında sayım, var/yok ve konum soru
 | `hata_incelemesi.md` | Hata örnekleri, nedenleri ve sınırlar |
 | `veri_ve_lisans.md` | Veri, model sürümleri, lisanslar, yapay zekâ beyanı |
 | `bireysel_notlar.md` | Her üyenin kendi deneyi |
+| `grup11_sure_olcumu.ipynb` | D1 ve D2 için sonradan yapılan süre ölçümü (15.12.2026) |
 | `sonuclar/` | Ham cevaplar, dondurulan ayarlar, görüntü kimlik listesi |
 
 ## Çalıştırma

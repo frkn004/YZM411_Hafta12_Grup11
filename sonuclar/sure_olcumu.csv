@@ -1,0 +1,6 @@
+deney,ayar,tam_isabet,MAE,cevrilemeyen,sure_medyan,sure_ortalama,tutarlilik
+D1,ifade 1,0.63,0.91,4.0,0.281,0.289,
+D1,ifade 2,0.56,1.08,0.0,0.293,0.292,
+D1,ifade 3,0.615,0.97,0.0,0.301,0.299,
+D2,greedy,,,,0.3,0.299,0.98
+D2,"sıcaklık 0,7",,,,0.297,0.298,0.665

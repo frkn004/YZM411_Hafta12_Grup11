@@ -6,7 +6,7 @@ Bütün deneyler 200 kontrol görüntüsünde, Colab Tesla T4 üzerinde, 411 toh
 
 - **Deney ve dosya/hücre:** Aynı "kaç kişi var" sorusu üç farklı cümleyle soruldu. Model (Qwen2-VL-2B), görüntüler ve greedy ayarı aynı kaldı, yalnız cümle değişti. Defterde 4.4 ve 8. bölümün D1 hücresi; ham cevaplar `sonuclar/tutarlilik.csv`.
 - **Önceki tahmin:** Üç cümle arasındaki fark 5 puanı geçmez.
-- **Ölçülen sonuç:** Tam isabet "How many…" ile %63,0, "Count the…" ile %56,0, "What is the total number…" ile %61,5. Ortalama hata sırasıyla 0,91, 1,08 ve 0,97 kişi. Süre, kayıtlı olan ilk cümlede görüntü başına 0,30 sn.
+- **Ölçülen sonuç:** Tam isabet "How many…" ile %63,0, "Count the…" ile %56,0, "What is the total number…" ile %61,5. Ortalama hata sırasıyla 0,91, 1,08 ve 0,97 kişi. İlk çalıştırmada süre yalnız ilk cümle için kaydedilmişti (0,30 sn). 15.12.2026'da üç cümle aynı oturumda ölçüldü: görüntü başına 0,28, 0,29 ve 0,30 sn. Bu ölçümde 600 cevabın hepsi ilk çalıştırmayla aynı çıktı.
 - **Açıklama:** Tahmin tutmadı, fark 7 puan çıktı. "Count the…" diğerlerinden daha çok eksik sayıyor: ortalamada gerçeğin 1,04 kişi altında kalıyor, üçüncü cümlede bu 0,49. Sekiz ve üstü kişi olan 28 görüntünün hiçbirini bilemedi. Tek kişilik görüntülerde bile üç cümle 84 görüntünün 67'sinde aynı cevabı verdi. Bu, modelin kişileri tek tek saymak yerine genel izlenimle sayı söylediğini düşündürüyor; ama bu bir yorum, deney bunu doğrudan ölçmüyor.
 - **Sonraki kontrol:** Aynı görüntüde üç cümlenin verdiği sayıların ortancasını almak ve bunun tek cümleden iyi olup olmadığına bakmak.
 
@@ -14,7 +14,7 @@ Bütün deneyler 200 kontrol görüntüsünde, Colab Tesla T4 üzerinde, 411 toh
 
 - **Deney ve dosya/hücre:** Aynı soru her görüntü için üçer kez soruldu; önce greedy, sonra sıcaklık 0,7 ile. Yalnız örnekleme ayarı değişti. Defterde 8. bölümün D2 hücresi; ham cevaplar `sonuclar/d2_None.csv` ve `sonuclar/d2_0.7.csv`.
 - **Önceki tahmin:** Greedy %100 tutarlı olur; sıcaklık 0,7'de tutarlılık %65 civarına iner ve düşüş kalabalık görüntülerde toplanır.
-- **Ölçülen sonuç:** Greedy %98,0 (196/200), sıcaklık 0,7 %61,5 (123/200). Sıcaklık 0,7'de tek kişilik görüntülerin 73/84'ünde, sekiz ve üstü kişi olanların ise yalnız 1/28'inde üç cevap aynı. Bu deneyde süre ayrıca kaydedilmedi.
+- **Ölçülen sonuç:** Greedy %98,0 (196/200), sıcaklık 0,7 %61,5 (123/200). Sıcaklık 0,7'de tek kişilik görüntülerin 73/84'ünde, sekiz ve üstü kişi olanların ise yalnız 1/28'inde üç cevap aynı. Süre ilk çalıştırmada kaydedilmemişti; 15.12.2026'da ayrıca ölçüldü: görüntü başına greedy'de 0,30, sıcaklık 0,7'de 0,30 sn. Yani örnekleme süreyi değiştirmiyor.
 - **Açıklama:** Tahmin büyük ölçüde tuttu. Greedy'de de üç tekrar hep aynıydı; %2'lik eksik, "many" gibi sayıya çevrilemeyen 4 cevaptan geliyor. Sıcaklık açılınca model emin olmadığı yerde farklı sayılar seçiyor, kalabalıkta da emin değil. İlk çalıştırmada iki ayar da %98 çıkmıştı. Nedeni, modelin varsayılan `top_k=1` ayarının rastgeleliği kapatmasıydı; `top_k=0` ve `top_p=1` ile tekrarlandı ve bu düzeltme sonuç tablosuna yazıldı. Defter 14.12.2026'da baştan çalıştırılınca sıcaklık 0,7 sonucu %66,5 çıktı. Yani bu sayı birkaç puan oynayabiliyor, ama greedy ile arasındaki büyük fark sürüyor.
 - **Sonraki kontrol:** Üç cevabın birbirinden farklı çıkmasını "bu sayıya güvenme" uyarısı olarak kullanmak ve uyarı verilmeyen görüntülerde isabetin ne kadar arttığını ölçmek.
 

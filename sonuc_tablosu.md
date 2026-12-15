@@ -57,6 +57,20 @@ VLM'nin ortalama işaretli hatası −0,81'dir, yani model eksik sayar. Medyan s
 - **Tutmadı:** K2 istemi uydurmayı hiç azaltmadı.
 - **Kısmen:** K1'de MAE çok az düştü; değişmez dediğimiz tam isabet 2'den 6'ya çıktı. 28 görüntü kesin sonuç için azdır.
 
+## Süre ölçümü (15.12.2026)
+
+İlk çalıştırmada D1'in 2. ve 3. ifadesi ile D2 için süre kaydedilmemişti. Bu süreler `grup11_sure_olcumu.ipynb` defteriyle, aynı ayarlarla ve aynı 200 kontrol görüntüsünde ayrıca ölçüldü (Colab Tesla T4). Karşılaştırma için 1. ifade de aynı oturumda yeniden ölçüldü. Süre, görüntü başına soru hazırlama ve cevap üretme süresidir (görüntü yükleme hariç). Ham veri: `sonuclar/sure_*.csv`.
+
+| Deney | Ayar | Görüntü başına süre (medyan) | Aynı oturumdaki sonuç |
+|---|---|---|---|
+| D1 | İfade 1 | 0,28 sn | Tam isabet 0,630 |
+| D1 | İfade 2 | 0,29 sn | Tam isabet 0,560 |
+| D1 | İfade 3 | 0,30 sn | Tam isabet 0,615 |
+| D2 | Greedy, üç tekrar | 0,30 sn | Tutarlılık 0,980 |
+| D2 | Sıcaklık 0,7, üç tekrar | 0,30 sn | Tutarlılık 0,665 |
+
+D1'in 600 cevabının hepsi ilk çalıştırmayla aynı çıktı. Sıcaklık 0,7 tutarlılığı 14.12.2026 tekrarındaki gibi 0,665 oldu; tablodaki 0,615 ilk geçerli çalıştırmadır ve değiştirilmedi. Ne ifade ne de örnekleme ayarı süreyi belirgin biçimde değiştiriyor.
+
 ## D deneyleri
 
 - **D1, tutmadı:** En iyi ve en kötü ifade arasında 7 puan fark var. İki ifadeden yalnız birinin doğru bildiği 24 görüntünün 19'unda doğru bilen ifade 1.
