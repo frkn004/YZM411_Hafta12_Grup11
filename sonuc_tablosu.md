@@ -61,6 +61,7 @@ VLM'nin ortalama işaretli hatası −0,81'dir, yani model eksik sayar. Medyan s
 
 - **D1, tutmadı:** En iyi ve en kötü ifade arasında 7 puan fark var. İki ifadeden yalnız birinin doğru bildiği 24 görüntünün 19'unda doğru bilen ifade 1.
 - **D2, tuttu:** Sıcaklık 0,7'de tutarlılık %61,5. 8+ grubunda yalnız 1/28 görüntüde üç tekrar aynı sayıyı verdi.
+- **D2 tekrarı:** Defter 14.12.2026'da baştan çalıştırıldığında sıcaklık 0,7 tutarlılığı 0,665 çıktı. Örnekleme rastgele olduğu için sayı çalıştırmadan çalıştırmaya değişiyor; tablodaki 0,615 ilk geçerli çalıştırmadır ve değiştirilmedi. Öteki kontrol sonuçları aynı çıktı.
 - **D2 düzeltmesi:** İlk çalıştırmada sıcaklık 0,7 de 0,980 çıktı. Modelin varsayılan `top_k=1` ayarı örneklemeyi etkisiz bırakıyordu; `top_k=0, top_p=1` ile yeniden çalıştırıldı. Geçerli sonuç yukarıdakidir. Bu bir hata düzeltmesidir, kontrol kümesine bakılarak ayar seçilmemiştir.
 - **D3, tuttu:** Kazanç 448'den 896'ya büyük, 896'dan 1344'e çok küçük; süre ise yaklaşık 3 katına çıkıyor. 8+ MAE'leri farklı sayıda çevrilemeyen cevap içerir (6, 10, 7). Özgün boyut dahil dört koşulda da çevrilebilen 16 görüntüde MAE 4,31 / 3,38 / 2,81'dir.
 - **D4, tuttu:** Fark 9,5 puan. Küçük model daha hızlı da değil: görüntü başına 0,54 sn'ye karşı 0,30 sn.

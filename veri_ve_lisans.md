@@ -9,8 +9,8 @@
 
 Yazılım: torch 2.14.1, transformers 5.27.1. Veri, defterin 1. bölümünde indirilir. Kullanılan görüntü kimlikleri `sonuclar/goruntu_kimlikleri.json` dosyasına yazılır.
 
-## Yapay zekâ beyanı (taslak – grup kontrol edip tamamlamalı)
+## Yapay zekâ beyanı
 - **Araç:** Claude (Claude Code)
-- **Amaç:** ödev metninin incelenmesi, tahmin taslakları, defter kodu, 6 adımın ve D1–D4 deneylerinin Colab'da çalıştırılması, sunum slaytları, sonuç tablosu ve hata incelemesi metni
-- **Etkilediği dosyalar:** `grup11_vlm_sayim.ipynb` (bütün hücreler), `sonuclar/`, `tahminler.md`, `sonuc_tablosu.md`, `hata_incelemesi.md`, `veri_ve_lisans.md`, `README.md`, `bireysel_notlar.md` (yalnız boş şablon), sunum slaytları
-- **Nasıl doğruladık:** _grup dolduracak (ör. defteri baştan çalıştırıp sayıları tabloyla karşılaştırmak)_
+- **Amaç:** ödev metninin incelenmesi, tahmin taslakları, defter kodu, 6 adımın ve D1–D4 deneylerinin Colab'da çalıştırılması, sunum slaytları, sonuç tablosu, hata incelemesi metni, bireysel notların taslağı ve sunumda söylenecek konuşma metninin taslağı
+- **Etkilediği dosyalar:** `grup11_vlm_sayim.ipynb` (bütün hücreler), `sonuclar/`, `tahminler.md`, `sonuc_tablosu.md`, `hata_incelemesi.md`, `veri_ve_lisans.md`, `README.md`, `bireysel_notlar.md` (dört notun ilk taslağı), sunum slaytları, sunum konuşma metni (depoda değil; slaytların konuşmacı notlarında)
+- **Nasıl doğruladık:** 14.12.2026'da, grup üyeleri bir aradayken defter temiz bir Colab T4 ortamında Claude ile baştan çalıştırıldı ve çıkan sayılar sonuç tablosuyla karşılaştırıldı. Karşılaştırılan isabet, hata ve oran değerleri aynı çıktı; tek fark, rastgele örnekleme yapan D2 sıcaklık 0,7 satırıdır (ilk 0,615, tekrar 0,665). Süreler karşılaştırılmadı.
