@@ -1,6 +1,6 @@
 # Bireysel notlar
 
-Bütün deneyler 200 kontrol görüntüsünde, Colab Tesla T4 üzerinde, 411 tohumuyla yapıldı. Deneyler ve bu notların ilk taslağı Claude yardımıyla hazırlandı; ayrıntısı `veri_ve_lisans.md` içindeki yapay zekâ beyanındadır.
+Bütün deneyler 200 kontrol görüntüsünde, Colab Tesla T4 üzerinde, 411 tohumuyla yapıldı. Deneyler Claude yardımıyla hazırlanıp çalıştırıldı, bu notların ilk taslağını da Claude hazırladı; ayrıntısı `veri_ve_lisans.md` içindeki yapay zekâ beyanındadır.
 
 ## Furkan Sevinç – D1 – İstem ifadesi
 

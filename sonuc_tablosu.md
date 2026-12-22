@@ -55,6 +55,8 @@ VLM'nin ortalama işaretli hatası −0,81'dir, yani model eksik sayar. Medyan s
 - **Tuttu:** çevrilebilme oranı, 8+ grubunda çöküş, dedektörün daha düşük MAE'si, tutarsızlığın 4 ve üstü kişide toplanması.
 - **Tutmadı:** Mekânsal soruda "yes" eğilimi bekliyorduk, model "no" demeye eğilimli çıktı (11 yanlış "no", 3 yanlış "yes").
 - **Tutmadı:** K2 istemi uydurmayı hiç azaltmadı.
+- **Tutmadı:** Nesne varken "yes" oranını bicycle ve car için %80–90 bekliyorduk; car daha yüksek (%95,5), bicycle daha düşük (%66,7) çıktı. En yüksek uydurmayı car'da bekliyorduk, person'da çıktı.
+- **Beklenenden iyi:** Sayımda tam isabeti yaklaşık %50, ortalama hatayı yaklaşık 2 bekliyorduk; %63,0 ve 0,91 çıktı.
 - **Kısmen:** K1'de MAE çok az düştü; değişmez dediğimiz tam isabet 2'den 6'ya çıktı. 28 görüntü kesin sonuç için azdır.
 
 ## Süre ölçümü (15.12.2026)
@@ -94,8 +96,8 @@ Sayım, var/yok, konum ve K2'deki 1354 cevabın hepsi ilk çalıştırmayla ayn�
 ## D deneyleri
 
 - **D1, tutmadı:** En iyi ve en kötü ifade arasında 7 puan fark var. İki ifadeden yalnız birinin doğru bildiği 24 görüntünün 19'unda doğru bilen ifade 1.
-- **D2, tuttu:** Sıcaklık 0,7'de tutarlılık %61,5. 8+ grubunda yalnız 1/28 görüntüde üç tekrar aynı sayıyı verdi.
-- **D2 tekrarı:** Defter 14.12.2026'da baştan çalıştırıldığında sıcaklık 0,7 tutarlılığı 0,665 çıktı. Örnekleme rastgele olduğu için sayı çalıştırmadan çalıştırmaya değişiyor; tablodaki 0,615 ilk geçerli çalıştırmadır ve değiştirilmedi. Öteki kontrol sonuçları aynı çıktı.
+- **D2, büyük ölçüde tuttu:** Sıcaklık 0,7'de tutarlılık %61,5. 8+ grubunda yalnız 1/28 görüntüde üç tekrar aynı sayıyı verdi.
+- **D2 tekrarı:** Defter 14.12.2026'da baştan çalıştırıldığında sıcaklık 0,7 tutarlılığı 0,665 çıktı. Örnekleme rastgele olduğu için sayı çalıştırmadan çalıştırmaya değişiyor; tablodaki 0,615 ilk geçerli çalıştırmadır ve değiştirilmedi. O değer, `top_k` düzeltmesinden sonra D2 hücresi aynı oturumda yeniden çalıştırılınca çıktı; temiz oturumda iki kez (14.12 ve 15.12) 0,665 çıktı. Öteki kontrol sonuçları aynı çıktı.
 - **D2 düzeltmesi:** İlk çalıştırmada sıcaklık 0,7 de 0,980 çıktı. Modelin varsayılan `top_k=1` ayarı örneklemeyi etkisiz bırakıyordu; `top_k=0, top_p=1` ile yeniden çalıştırıldı. Geçerli sonuç yukarıdakidir. Bu bir hata düzeltmesidir, kontrol kümesine bakılarak ayar seçilmemiştir.
 - **D3, tuttu:** Kazanç 448'den 896'ya büyük, 896'dan 1344'e çok küçük; süre ise yaklaşık 3 katına çıkıyor. 8+ MAE'leri farklı sayıda çevrilemeyen cevap içerir (6, 10, 7). Özgün boyut dahil dört koşulda da çevrilebilen 16 görüntüde MAE 4,31 / 3,38 / 2,81'dir.
 - **D4, tuttu:** Fark 9,5 puan. Küçük model daha hızlı da değil: görüntü başına 0,54 sn'ye karşı 0,30 sn.

@@ -216,6 +216,7 @@ Kullanılan sürümler: torch 2.14.1, torchvision 0.29.1, transformers 5.27.1.
 
 ## Bilinen eksikler
 
+- `tahminler.md` taslağında üyelerin tahminleri güncelleyebileceği yazıyor. Güncelleyen olmadı; dosya ilk commit'ten beri değişmedi ve bütün deneyler oradaki tahminlerle karşılaştırıldı.
 - Yalnız 200 kontrol fotoğrafı ve tek ana model var. Bisiklet yalnız 6 fotoğrafta bulunuyor.
 - 15 kontrol fotoğrafında COCO'nun tek tek saymadığı kalabalıklar da var; bunlarda gerçek sayı olduğundan düşüktür.
 - Sayıya çevrilemeyen cevaplar ortalama hataya girmiyor. K1'de bunların sayısı 2'den 5'e çıktığı için önceki ve sonraki ortalama hata tam olarak aynı fotoğraflardan gelmiyor.
