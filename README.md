@@ -2,7 +2,7 @@
 
 **YZM 411 Bilgisayarlı Görü · 2026–2027 Güz · 12. hafta grup sunumu · Grup 11**
 
-Furkan Sevinç, Nisa Duru, Muhammet Erdağ, Mevlüt Kaya
+Furkan Sevinç, Nisa Duru, Muhammed Emin Erdağ, Mevlüt Kaya
 
 [![Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/frkn004/YZM411_Hafta12_Grup11/blob/main/grup11_vlm_sayim.ipynb)
 
@@ -114,7 +114,7 @@ En çok 5 puan fark bekliyorduk, 7 puan çıktı: **tahmin tutmadı.** Soruyu na
 
 **Tahmin büyük ölçüde tuttu.** Kapalıyken üç tekrar hep aynıydı; eksik %2, sayıya çevrilemeyen 4 cevaptan geliyor. Sıcaklık açılınca kalabalık fotoğraflarda cevaplar dağılıyor: 8 ve üstü kişide 28 fotoğrafın yalnız 1'inde üç cevap aynı. Sıcaklık satırı rastgele olduğu için tekrar çalıştırınca %66,5 çıktı.
 
-### D3 – Fotoğraf boyutu (Muhammet Erdağ)
+### D3 – Fotoğraf boyutu (Muhammed Emin Erdağ)
 
 | Uzun kenar | Ortalama hata | 8 ve üstünde hata | Fotoğraf başına süre |
 |---|---|---|---|

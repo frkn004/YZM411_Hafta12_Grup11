@@ -18,7 +18,7 @@ Bütün deneyler 200 kontrol görüntüsünde, Colab Tesla T4 üzerinde, 411 toh
 - **Açıklama:** Tahmin büyük ölçüde tuttu. Greedy'de de üç tekrar hep aynıydı; %2'lik eksik, "many" gibi sayıya çevrilemeyen 4 cevaptan geliyor. Sıcaklık açılınca model emin olmadığı yerde farklı sayılar seçiyor, kalabalıkta da emin değil. İlk çalıştırmada iki ayar da %98 çıkmıştı. Nedeni, modelin varsayılan `top_k=1` ayarının rastgeleliği kapatmasıydı; `top_k=0` ve `top_p=1` ile tekrarlandı ve bu düzeltme sonuç tablosuna yazıldı. Defter 14.12.2026'da baştan çalıştırılınca sıcaklık 0,7 sonucu %66,5 çıktı. Yani bu sayı birkaç puan oynayabiliyor, ama greedy ile arasındaki büyük fark sürüyor.
 - **Sonraki kontrol:** Üç cevabın birbirinden farklı çıkmasını "bu sayıya güvenme" uyarısı olarak kullanmak ve uyarı verilmeyen görüntülerde isabetin ne kadar arttığını ölçmek.
 
-## Muhammet Erdağ – D3 – Çözünürlük
+## Muhammed Emin Erdağ – D3 – Çözünürlük
 
 - **Deney ve dosya/hücre:** Görüntünün uzun kenarı 448, 896 ve 1344 piksele getirilip aynı soru soruldu. Yalnız görüntü boyutu değişti. Defterde 8. bölümün D3 hücresi; ham cevaplar `sonuclar/d3_448.csv`, `d3_896.csv`, `d3_1344.csv`.
 - **Önceki tahmin:** 448'den 896'ya çıkınca kalabalıkta hata azalır, 896'dan 1344'e kazanç çok az olur.
