@@ -71,6 +71,26 @@ VLM'nin ortalama işaretli hatası −0,81'dir, yani model eksik sayar. Medyan s
 
 D1'in 600 cevabının hepsi ilk çalıştırmayla aynı çıktı. Sıcaklık 0,7 tutarlılığı 14.12.2026 tekrarındaki gibi 0,665 oldu; tablodaki 0,615 ilk geçerli çalıştırmadır ve değiştirilmedi. Ne ifade ne de örnekleme ayarı süreyi belirgin biçimde değiştiriyor.
 
+## Süre ölçümü, kalan deneyler (22.12.2026)
+
+4. ve 5. adım ile K1 ve K2'nin süresi ilk çalıştırmada kaydedilmemişti. `grup11_sure_olcumu_2.ipynb` defteri aynı soruları, aynı ayarlarla, aynı görüntülerde yeniden sorup süreyi kaydetti (Colab Tesla T4). Karşılaştırma için sayım sorusu da aynı oturumda ölçüldü. Ham veri: `sonuclar/sure2_*.csv`.
+
+| Deney | Ayar | Görüntü başına süre (medyan) | Aynı oturumdaki sonuç |
+|---|---|---|---|
+| Adım 3 | Sayım, person (karşılaştırma) | 0,28 sn | 0,630 / 0,91 |
+| Adım 4 | Var/yok, person | 0,30 sn | 193/200 ve 2/50 |
+| Adım 4 | Var/yok, bicycle | 0,29 sn | 4/6 ve 1/194 |
+| Adım 4 | Var/yok, car | 0,30 sn | 21/22 ve 3/178 |
+| Adım 5 | person–chair, "left" | 0,31 sn | 38/52 |
+| Adım 5 | person–chair, "right" | 0,32 sn | 40/52 |
+| K1 | İki yarı, toplam süre | 0,36 sn | 6/28 / 3,74 |
+| K2 | "Emin değilsen no", bicycle | 0,31 sn | 4/6 ve 1/194 |
+| K2 | "Emin değilsen no", car | 0,32 sn | 20/22 ve 3/178 |
+
+Sayım, var/yok, konum ve K2'deki 1354 cevabın hepsi ilk çalıştırmayla aynı çıktı. K1'in tek tek cevapları ilk çalıştırmada saklanmamıştı, bu kez saklandı; özet sonucu ilk çalıştırmayla aynı.
+
+**K1 için not:** Yarılar sorulunca 28 görüntünün 5'inde, tam görüntüde ise 2'sinde cevap sayıya çevrilemedi. Yani yukarıdaki 3,96 ve 3,74 aynı görüntüler üzerinden hesaplanmadı. İkisinde de çevrilebilen 22 görüntüde MAE 3,86'dan 3,41'e iniyor.
+
 ## D deneyleri
 
 - **D1, tutmadı:** En iyi ve en kötü ifade arasında 7 puan fark var. İki ifadeden yalnız birinin doğru bildiği 24 görüntünün 19'unda doğru bilen ifade 1.

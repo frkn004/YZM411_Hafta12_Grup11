@@ -137,19 +137,23 @@ En çok 5 puan fark bekliyorduk, 7 puan çıktı: **tahmin tutmadı.** Soruyu na
 
 ## Süreler
 
-"Süre", modelin **bir fotoğrafa cevap vermesinin kaç saniye sürdüğüdür**. 200 fotoğrafın ortanca değerini yazdık. Hepsi Google Colab'da, aynı tür ekran kartında (Tesla T4) ölçüldü.
+"Süre", modelin **bir fotoğrafa cevap vermesinin kaç saniye sürdüğüdür**. Her deneyde fotoğrafların ortanca değerini yazdık. Hepsi Google Colab'da, aynı tür ekran kartında (Tesla T4) ölçüldü.
 
 | Ne ölçüldü? | Ayar | Süre |
 |---|---|---|
 | Sayım | Qwen2-VL-2B / Faster R-CNN | 0,30 / 0,12 sn |
+| Var mı, yok mu? | İnsan / bisiklet / araba | 0,30 / 0,29 / 0,30 sn |
+| Sol / sağ | "Solunda mı?" / "Sağında mı?" | 0,31 / 0,32 sn |
+| K1 | Fotoğrafın iki yarısı, toplam | 0,36 sn |
+| K2 | "Emin değilsen no de", bisiklet / araba | 0,31 / 0,32 sn |
 | D1 | Birinci / ikinci / üçüncü cümle | 0,28 / 0,29 / 0,30 sn |
 | D2 | Rastgelelik kapalı / sıcaklık 0,7 | 0,30 / 0,30 sn |
 | D3 | 448 / 896 / 1344 piksel | 0,17 / 0,67 / 1,95 sn |
 | D4 | SmolVLM-500M / Qwen2-VL-2B | 0,54 / 0,30 sn |
 
-**D1 ve D2'de süreler neden neredeyse aynı?** Çünkü bu deneylerde model de fotoğraf da aynı. D1'de yalnız kısa soru cümlesi, D2'de yalnız cevabın nasıl seçildiği değişiyor; modelin yaptığı iş neredeyse değişmiyor. İşi artıran bir şey değişince süre de değişiyor: D3'te fotoğraf büyüyor, D4'te model değişiyor.
+**Süreler neden çoğu deneyde neredeyse aynı?** Çünkü model de fotoğraf boyutu da aynı. Yalnız kısa soru cümlesi ya da cevabın nasıl seçildiği değişiyor; modelin yaptığı iş neredeyse değişmiyor. İşi artıran bir şey değişince süre de değişiyor: D3'te fotoğraf büyüyor, D4'te model değişiyor.
 
-D1 ve D2 süreleri sonradan, 15.12.2026'da ayrı bir defterle ölçüldü: [`grup11_sure_olcumu.ipynb`](grup11_sure_olcumu.ipynb). Aynı ayarın iki ölçümde 0,30 ve 0,28 sn çıkması normaldir.
+İlk çalıştırmada kaydedilmeyen süreler sonradan ayrı defterlerle ölçüldü: D1 ve D2 15.12.2026'da ([`grup11_sure_olcumu.ipynb`](grup11_sure_olcumu.ipynb)), var/yok, sol/sağ, K1 ve K2 22.12.2026'da ([`grup11_sure_olcumu_2.ipynb`](grup11_sure_olcumu_2.ipynb)). İkinci ölçümde karşılaştırılan 1354 cevabın hepsi ilk çalıştırmayla aynı çıktı. Aynı ayarın iki ölçümde 0,30 ve 0,28 sn çıkması normaldir.
 
 ## Hatalar ve düzeltme denemeleri
 
@@ -208,13 +212,13 @@ Kullanılan sürümler: torch 2.14.1, torchvision 0.29.1, transformers 5.27.1.
 | Kullanılan görüntülerin kimlik listesi | [`sonuclar/goruntu_kimlikleri.json`](sonuclar/goruntu_kimlikleri.json) |
 | Ham cevaplar ve dondurulan ayarlar | [`sonuclar/`](sonuclar) |
 | D1 ve D2 için sonradan yapılan süre ölçümü (15.12.2026) | [`grup11_sure_olcumu.ipynb`](grup11_sure_olcumu.ipynb) |
+| Var/yok, sol/sağ, K1 ve K2 için süre ölçümü (22.12.2026) | [`grup11_sure_olcumu_2.ipynb`](grup11_sure_olcumu_2.ipynb) |
 
 ## Bilinen eksikler
 
 - Yalnız 200 kontrol fotoğrafı ve tek ana model var. Bisiklet yalnız 6 fotoğrafta bulunuyor.
 - 15 kontrol fotoğrafında COCO'nun tek tek saymadığı kalabalıklar da var; bunlarda gerçek sayı olduğundan düşüktür.
-- Var/yok, sol/sağ soruları ile K1 ve K2 denemelerinde fotoğraf başına süre kaydedilmedi.
-- K1'in tek tek cevapları saklanmadı, yalnız özet sonucu var.
+- Sayıya çevrilemeyen cevaplar ortalama hataya girmiyor. K1'de bunların sayısı 2'den 5'e çıktığı için önceki ve sonraki ortalama hata tam olarak aynı fotoğraflardan gelmiyor.
 - Bazı ek ölçümler için önceden tahmin yazılmadı; bunlar sonuç tablosunda "yazılmadı" diye işaretli.
 
 ## Lisans ve yapay zekâ
